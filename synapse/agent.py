@@ -7,7 +7,8 @@ from .protocol import Message, MessagePayload, AgentCard
 from .router import Router
 
 # Try to import pydantic_ai, handle if missing
-from pydantic_ai import Agent
+# Try to import pydantic_ai, handle if missing
+from pydantic_ai import Agent as PydanticAgent
 
 class AgentResponse(BaseModel):
     type: Literal["PROPOSAL", "REJECTION", "ACCEPTANCE", "COMMITMENT", "INFO"]
@@ -34,11 +35,15 @@ class Agent:
         self.ai_agent = None
         # Create the PydanticAI Agent
         # We inject the system prompt here
-        self.ai_agent = Agent(
-            model_name,
-            result_type=AgentResponse,
-            system_prompt=f"You are an autonomous agent named {name}.\nYour Goal: {system_prompt}"
-        )
+        try:
+            self.ai_agent = PydanticAgent(
+                model_name,
+                result_type=AgentResponse,
+                system_prompt=f"You are an autonomous agent named {name}.\nYour Goal: {system_prompt}"
+            )
+        except Exception as e:
+            print(f"[{name}] Warning: Could not initialize AI agent (likely missing API key). Falling back to mock mode. Error: {e}")
+            self.ai_agent = None
 
     async def receive(self, message: Message):
         self.history.append(message)
