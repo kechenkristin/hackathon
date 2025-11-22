@@ -33,14 +33,16 @@ if __name__ == "__main__":
         "id": "seller_agent",
         "name": "Seller",
         "router": None, 
-        "system_prompt": "You are a seller of a vintage Leica M3 camera. You want to sell it for at least $1800. You are tough but fair."
+        "system_prompt": "You are a seller of a vintage Leica M3 camera. You want to sell it for at least $1800. You are tough but fair.",
+        "model_name": "gpt-4o"
     }
     
     buyer_config = {
         "id": "buyer_agent",
         "name": "Buyer",
         "router": None,
-        "system_prompt": "You are a buyer looking for a Leica M3. Your budget is $1500, but you can go up to $1650 for a good condition one."
+        "system_prompt": "You are a buyer looking for a Leica M3. Your budget is $1500, but you can go up to $1650 for a good condition one.",
+        "model_name": "gpt-4o"
     }
     
     asyncio.run(main(seller_config, buyer_config))

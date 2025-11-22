@@ -38,7 +38,7 @@ class Agent:
         try:
             self.ai_agent = PydanticAgent(
                 model_name,
-                result_type=AgentResponse,
+                output_type=AgentResponse,
                 system_prompt=f"You are an autonomous agent named {name}.\nYour Goal: {system_prompt}"
             )
         except Exception as e:
@@ -78,7 +78,7 @@ class Agent:
                 
                 # Run the agent
                 result = await self.ai_agent.run(prompt)
-                response_data = result.data
+                response_data = result.output
                 
                 reply = Message(
                     from_agent=self.card.id,
